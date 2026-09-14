@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>minberrydiary ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Caveat:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #f4e9d8;
+    --bg-line: #e3cdea;
+    --paper: #fffaf1;
+    --paper-edge: #ecdcc4;
+    --ink: #4b3f58;
+    --ink-soft: #8478a0;
+    --lavender: #b9a8de;
+    --lavender-deep: #8571b8;
+    --pink: #f0c4d6;
+    --gold: #e3ac3c;
+    --tape: #ead9f5;
+    --tape-2: #f6d8e4;
+    --shadow: rgba(90, 70, 110, 0.18);
+  }
+  body.night{
+    --bg: #241f30;
+    --bg-line: #362a44;
+    --paper: #322a3f;
+    --paper-edge: #241f30;
+    --ink: #f3ecff;
+    --ink-soft: #c6b6e2;
+    --lavender: #a68fdd;
+    --lavender-deep: #cbb8ef;
+    --pink: #e7a6c2;
+    --gold: #f0cb6e;
+    --tape: #4a3c5e;
+    --tape-2: #5a3c4d;
+    --shadow: rgba(0,0,0,0.4);
+  }
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family:'Quicksand', sans-serif;
+    color:var(--ink);
+    background-color:var(--bg);
+    background-image:
+      repeating-linear-gradient(0deg, var(--bg-line) 0 2px, transparent 2px 34px),
+      repeating-linear-gradient(90deg, var(--bg-line) 0 2px, transparent 2px 34px);
+    transition: background-color .4s ease, color .4s ease;
+    padding: 40px 16px 80px;
+    position:relative;
+    overflow-x:hidden;
+  }
+  a{ color:inherit; }
+
+  /* floating ambient stickers */
+  .float-deco{
+    position:fixed; font-size:22px; opacity:.5; pointer-events:none;
+    animation: drift 9s ease-in-out infinite;
+    z-index:0;
+  }
+  @keyframes drift{
+    0%,100%{ transform: translateY(0) rotate(-6deg); }
+    50%{ transform: translateY(-16px) rotate(6deg); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .float-deco{ animation: none; }
+  }
+
+  .page{
+    max-width: 620px;
+    margin: 0 auto;
+    position:relative;
+    z-index:1;
+  }
+
+  .card{
+    background: var(--paper);
+    border: 1px solid var(--paper-edge);
+    border-radius: 22px;
+    box-shadow: 0 18px 40px -18px var(--shadow), 0 2px 0 var(--paper-edge);
+    padding: 34px 30px;
+    position:relative;
+  }
+
+  .tape{
+    position:absolute;
+    width:78px; height:26px;
+    background: var(--tape);
+    opacity:.85;
+    box-shadow: 0 2px 6px rgba(0,0,0,.08);
+  }
+  .tape.tl{ top:-14px; left:22px; transform:rotate(-8deg); }
+  .tape.tr{ top:-14px; right:22px; transform:rotate(7deg); background:var(--tape-2); }
+
+  /* header */
+  header{ text-align:center; padding-bottom: 6px; }
+
+  .avatar-wrap{ position:relative; width:118px; margin: 4px auto 14px; }
+  .avatar{
+    width:118px; height:118px; border-radius:50%;
+    background: linear-gradient(145deg, var(--lavender), var(--pink));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Caveat', cursive; font-size:52px; color:var(--paper);
+    border: 4px solid var(--paper);
+    outline: 2px solid var(--lavender-deep);
+    cursor:pointer;
+    overflow:hidden;
+    box-shadow: 0 10px 22px -10px var(--shadow);
+    transition: transform .25s ease;
+  }
+  .avatar:hover{ transform: scale(1.04) rotate(-2deg); }
+  .avatar img{ width:100%; height:100%; object-fit:cover; }
+  .avatar-bow{ position:absolute; top:-10px; right:-6px; font-size:26px; transform:rotate(12deg); }
+  .avatar-hint{
+    font-size:11px; color:var(--ink-soft); margin-top:6px; font-family:'Quicksand';
+  }
+
+  .name{
+    font-family:'Fredoka', sans-serif; font-size: 2.1rem; font-weight:600;
+    margin: 2px 0 0; letter-spacing:.5px;
+  }
+  .handle{ color:var(--lavender-deep); font-weight:600; margin: 2px 0 10px; }
+  .role-line{ color: var(--ink-soft); font-size:.95rem; margin: 0 0 4px; }
+  .tagline{
+    font-family:'Caveat', cursive; font-size:1.35rem; color: var(--ink);
+    min-height: 1.6em; margin-top: 6px;
+  }
+  .tagline .cursor{ display:inline-block; width:2px; background:var(--lavender-deep); margin-left:2px; animation: blink 1s step-end infinite; }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  /* section headings */
+  .section{ margin-top: 30px; }
+  .section h2{
+    font-family:'Fredoka', sans-serif; font-size:1.15rem; font-weight:600;
+    margin: 0 0 12px; display:flex; align-items:center; gap:8px;
+  }
+  .section h2 .mark{ color: var(--gold); }
+
+  /* about card (click to flip) */
+  .about-flip{ perspective: 1200px; }
+  .about-inner{
+    position:relative; min-height: 150px;
+    transition: transform .6s cubic-bezier(.4,.2,.2,1);
+    transform-style: preserve-3d;
+    cursor:pointer;
+  }
+  .about-flip.flipped .about-inner{ transform: rotateY(180deg); }
+  .about-face{
+    position:absolute; inset:0;
+    background: var(--tape-2);
+    border-radius: 14px;
+    padding: 18px 20px;
+    backface-visibility: hidden;
+    line-height:1.55;
+    font-size:.98rem;
+  }
+  .about-face.back{
+    transform: rotateY(180deg);
+    background: var(--tape);
+    font-family:'Caveat', cursive; font-size:1.25rem; line-height:1.5;
+    display:flex; align-items:center;
+  }
+  .about-hint{ font-size:11px; color:var(--ink-soft); margin-top:8px; text-align:right; }
+
+  /* socials */
+  .socials{ display:flex; flex-wrap:wrap; gap:10px; }
+  .social-btn{
+    font-family:'Quicksand'; font-weight:600; font-size:.88rem;
+    background: var(--tape); border:none; border-radius: 999px;
+    padding: 9px 16px; cursor:pointer; color:var(--ink);
+    box-shadow: 0 3px 0 var(--paper-edge);
+    transition: transform .15s ease;
+  }
+  .social-btn:hover{ transform: translateY(-2px) rotate(-1deg); }
+  .social-btn:active{ transform: translateY(1px); }
+
+  /* obsession stickers */
+  .stickers{ display:flex; flex-wrap:wrap; gap:10px; }
+  .sticker{
+    font-size:.86rem; font-weight:600; padding: 7px 14px;
+    border-radius: 10px; background: var(--paper);
+    border: 2px dashed var(--lavender);
+    color: var(--ink);
+    cursor:default; user-select:none;
+  }
+  .sticker:nth-child(2n){ transform: rotate(-2deg); border-color: var(--pink); }
+  .sticker:nth-child(3n){ transform: rotate(2deg); }
+
+  /* works list */
+  .works{ display:flex; flex-direction:column; gap:10px; }
+  .work{
+    display:flex; align-items:center; justify-content:space-between;
+    background: var(--paper); border:1px solid var(--paper-edge);
+    border-left: 5px solid var(--lavender);
+    border-radius: 10px; padding: 12px 16px;
+    text-decoration:none; color:var(--ink);
+    transition: transform .15s ease, border-color .15s ease;
+  }
+  .work:hover{ transform: translateX(3px); border-left-color: var(--pink); }
+  .work-name{ font-weight:700; font-family:'Fredoka'; font-size:.98rem; }
+  .badge{
+    font-size:.72rem; font-weight:700; padding:3px 10px; border-radius:999px;
+    white-space:nowrap; margin-left:10px;
+  }
+  .badge.live{ background:#dcefdc; color:#2f6b3a; }
+  body.night .badge.live{ background:#294a30; color:#a6e0ac; }
+  .badge.soon{ background: var(--tape-2); color: var(--lavender-deep); }
+
+  /* now playing */
+  .nowplaying{
+    display:flex; align-items:center; gap:10px; margin-top:26px;
+    font-size:.85rem; color: var(--ink-soft);
+  }
+  .bars{ display:flex; gap:2px; align-items:flex-end; height:16px; }
+  .bars span{ width:3px; background: var(--lavender-deep); animation: bounce 1s ease-in-out infinite; }
+  .bars span:nth-child(1){ animation-delay: 0s; }
+  .bars span:nth-child(2){ animation-delay: .2s; }
+  .bars span:nth-child(3){ animation-delay: .4s; }
+  .bars span:nth-child(4){ animation-delay: .1s; }
+  @keyframes bounce{ 0%,100%{ height:4px; } 50%{ height:16px; } }
+
+  /* footer */
+  footer{
+    text-align:center; margin-top: 30px; font-size:.8rem; color: var(--ink-soft);
+  }
+  .toggle{
+    display:inline-flex; align-items:center; gap:8px; margin-top:14px;
+    background: var(--tape); padding:6px 14px; border-radius:999px;
+    cursor:pointer; font-weight:600; font-size:.8rem; border:none; color:var(--ink);
+  }
+  .counter{
+    margin-top:10px; font-family:'Quicksand'; font-size:.78rem;
+    letter-spacing:.5px;
+  }
+  .counter b{ font-family:'Fredoka'; color: var(--lavender-deep); }
+
+  .toast{
+    position:fixed; left:50%; bottom:26px; transform: translate(-50%, 20px);
+    background: var(--ink); color: var(--paper); padding:10px 18px;
+    border-radius: 999px; font-size:.82rem; opacity:0; pointer-events:none;
+    transition: opacity .25s ease, transform .25s ease; z-index:10;
+  }
+  .toast.show{ opacity:1; transform: translate(-50%, 0); }
+
+  input[type=file]{ display:none; }
+</style>
+</head>
+<body>
+
+<span class="float-deco" style="top:8%; left:6%;">✦</span>
+<span class="float-deco" style="top:18%; right:8%; animation-delay:2s;">☁</span>
+<span class="float-deco" style="bottom:20%; left:5%; animation-delay:4s;">♡</span>
+<span class="float-deco" style="bottom:12%; right:7%; animation-delay:1s;">✧</span>
+
+<div class="page">
+  <div class="card">
+    <div class="tape tl"></div>
+    <div class="tape tr"></div>
+
+    <header>
+      <div class="avatar-wrap">
+        <label class="avatar" id="avatarBtn">
+          <img id="avatarImg" src="assets/pfp.jpg" alt="Tuli's pfp">
+          <input type="file" id="avatarInput" accept="image/*">
+        </label>
+        <span class="avatar-bow">🎀</span>
+      </div>
+      <div class="avatar-hint">tap the circle to change the photo</div>
+
+      <h1 class="name">TULIKA</h1>
+      <div class="handle">@minberrydiary</div>
+      <p class="role-line">🎀 editor • creator • coder</p>
+      <p class="tagline" id="tagline"><span id="taglineText"></span><span class="cursor"></span></p>
+    </header>
+
+    <section class="section">
+      <h2><span class="mark">✦</span> about me</h2>
+      <div class="about-flip" id="aboutFlip">
+        <div class="about-inner">
+          <div class="about-face front">
+            hiii I'm Tuli (aka Tulika 🌸), born July 25th (leo girl supremacy ♌), currently suffering in Class 12 with Maths &amp; Physics 🌷 soft girl energy.
+          </div>
+          <div class="about-face back">
+            still here at 2am rewriting the same 10 lines of CSS instead of sleeping 🌙
+          </div>
+        </div>
+      </div>
+      <div class="about-hint">tap the note to flip it ↻</div>
+    </section>
+
+    <section class="section">
+      <h2><span class="mark">♡</span> socials</h2>
+      <div class="socials">
+        <a class="social-btn" href="https://youtube.com/@minberrydiary?si=9-ykiPeArmCa72M3" target="_blank" rel="noopener">📺 YouTube</a>
+        <a class="social-btn" href="https://www.tiktok.com/@_.minberry_" target="_blank" rel="noopener">🎵 TikTok</a>
+        <a class="social-btn" href="https://www.instagram.com/changbins_big.bakery" target="_blank" rel="noopener">📸 Instagram (bakery)</a>
+        <a class="social-btn" href="https://www.instagram.com/.minberry" target="_blank" rel="noopener">📸 Instagram (personal)</a>
+        <a class="social-btn" href="https://www.wattpad.com/user/skzoo_kids" target="_blank" rel="noopener">🖋️ Wattpad</a>
+        <a class="social-btn" href="https://in.pinterest.com/minberry88/" target="_blank" rel="noopener">📌 Pinterest</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2><span class="mark">✧</span> current obsessions</h2>
+      <div class="stickers">
+        <span class="sticker">Stray Kids</span>
+        <span class="sticker">Changbin 🐷🐰</span>
+        <span class="sticker">K-pop edits</span>
+        <span class="sticker">Coding</span>
+        <span class="sticker">Wattpad</span>
+        <span class="sticker">random 2AM ideas</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2><span class="mark">✦</span> my works</h2>
+      <div class="works">
+        <a class="work" href="https://binnie-clinic.vercel.app" target="_blank" rel="noopener">
+          <span class="work-name">Binnie Clinic</span>
+          <span class="badge live">🟢 live</span>
+        </a>
+        <a class="work" href="javascript:void(0)">
+          <span class="work-name">Dwaekki Gym</span>
+          <span class="badge soon">unreleased</span>
+        </a>
+        <a class="work" href="javascript:void(0)">
+          <span class="work-name">STAY Room</span>
+          <span class="badge soon">unreleased</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="nowplaying">
+      <div class="bars"><span></span><span></span><span></span><span></span></div>
+      <span id="nowplayingText">currently replaying: Chk Chk Boom</span>
+    </div>
+
+    <footer>
+      <div>made with html, css &amp; a little too much caffeine — not Carrd 🎀</div>
+      <button class="toggle" id="themeToggle">🌙 night diary</button>
+      <div class="counter">you are visitor <b id="visitorCount">···</b></div>
+    </footer>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  // ---------- typing tagline ----------
+  const lines = ["☁️ STAY + K-pop enthusiast", "💻 occasionally making websites instead of studying"];
+  const taglineEl = document.getElementById('taglineText');
+  let li = 0, ci = 0, deleting = false;
+  function typeLoop(){
+    const current = lines[li];
+    if(!deleting){
+      ci++;
+      taglineEl.textContent = current.slice(0, ci);
+      if(ci === current.length){ deleting = true; setTimeout(typeLoop, 1600); return; }
+    } else {
+      ci--;
+      taglineEl.textContent = current.slice(0, ci);
+      if(ci === 0){ deleting = false; li = (li+1) % lines.length; }
+    }
+    setTimeout(typeLoop, deleting ? 35 : 60);
+  }
+  typeLoop();
+
+  // ---------- now playing rotation ----------
+  const songs = ["Chk Chk Boom", "Walkin On Water", "Lose My Breath", "God's Menu", "Charmer"];
+  let si = 0;
+  setInterval(() => {
+    si = (si+1) % songs.length;
+    document.getElementById('nowplayingText').textContent = "currently replaying: " + songs[si];
+  }, 4500);
+
+  // ---------- about card flip ----------
+  document.getElementById('aboutFlip').addEventListener('click', function(){
+    this.classList.toggle('flipped');
+  });
+
+  // ---------- toast helper ----------
+  const toast = document.getElementById('toast');
+  let toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+  }
+
+  // ---------- social buttons (placeholders) ----------
+  document.querySelectorAll('button.social-btn').forEach(btn => {
+    btn.addEventListener('click', () => showToast('add your ' + btn.dataset.name + ' link here 🎀'));
+  });
+
+  // ---------- avatar upload, persisted ----------
+  const avatarInput = document.getElementById('avatarInput');
+  const avatarImg = document.getElementById('avatarImg');
+
+  async function saveAvatar(dataUrl){
+    try{
+      await window.storage.set('avatar-photo', dataUrl, false);
+    }catch(e){ console.error('could not save photo', e); }
+  }
+  function renderAvatar(dataUrl){
+    avatarImg.src = dataUrl;
+  }
+  avatarInput.addEventListener('change', function(){
+    const file = this.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      renderAvatar(reader.result);
+      saveAvatar(reader.result);
+      showToast('photo saved 🌸');
+    };
+    reader.readAsDataURL(file);
+  });
+  (async function loadAvatar(){
+    try{
+      const res = await window.storage.get('avatar-photo', false);
+      if(res && res.value) renderAvatar(res.value);
+    }catch(e){ /* no photo saved yet */ }
+  })();
+
+  // ---------- day/night toggle, persisted ----------
+  const themeToggle = document.getElementById('themeToggle');
+  function applyTheme(mode){
+    document.body.classList.toggle('night', mode === 'night');
+    themeToggle.textContent = mode === 'night' ? '🌞 day diary' : '🌙 night diary';
+  }
+  themeToggle.addEventListener('click', async function(){
+    const next = document.body.classList.contains('night') ? 'day' : 'night';
+    applyTheme(next);
+    try{ await window.storage.set('theme-mode', next, false); }catch(e){ console.error(e); }
+  });
+  (async function loadTheme(){
+    try{
+      const res = await window.storage.get('theme-mode', false);
+      if(res && res.value) applyTheme(res.value);
+    }catch(e){ /* default day theme */ }
+  })();
+
+  // ---------- shared visitor counter ----------
+  (async function bumpCounter(){
+    const el = document.getElementById('visitorCount');
+    try{
+      let count = 0;
+      try{
+        const res = await window.storage.get('visitor-count', true);
+        count = res && res.value ? parseInt(res.value, 10) || 0 : 0;
+      }catch(e){ count = 0; }
+      count += 1;
+      await window.storage.set('visitor-count', String(count), true);
+      el.textContent = '#' + String(count).padStart(4, '0');
+    }catch(e){
+      el.textContent = '#0001';
+    }
+  })();
+})();
+</script>
+</body>
+</html>
