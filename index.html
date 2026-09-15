@@ -99,22 +99,33 @@
   /* header */
   header{ text-align:center; padding-bottom: 6px; }
 
+  .sticker-strip{
+    display:flex; justify-content:center; gap:8px; margin: 0 auto 16px;
+    flex-wrap:wrap;
+  }
+  .sticker-chip{
+    width:34px; height:34px; border-radius:50%;
+    background: var(--tape-2);
+    display:flex; align-items:center; justify-content:center;
+    font-size:16px;
+    box-shadow: 0 3px 6px rgba(0,0,0,.08);
+    transform: rotate(var(--r, 0deg));
+  }
+  .sticker-chip:nth-child(2n){ background: var(--tape); }
+  .sticker-chip:nth-child(3n){ background: var(--lavender); }
+
   .avatar-wrap{ position:relative; width:118px; margin: 4px auto 14px; }
   .avatar{
-    width:118px; height:118px; border-radius:50%;
+    width:118px; height:118px; border-radius: 28px;
     background: linear-gradient(145deg, var(--lavender), var(--pink));
     display:flex; align-items:center; justify-content:center;
-    font-family:'Caveat', cursive; font-size:52px; color:var(--paper);
     border: 4px solid var(--paper);
     outline: 2px solid var(--lavender-deep);
-    cursor:pointer;
     overflow:hidden;
     box-shadow: 0 10px 22px -10px var(--shadow);
-    transition: transform .25s ease;
   }
-  .avatar:hover{ transform: scale(1.04) rotate(-2deg); }
   .avatar img{ width:100%; height:100%; object-fit:cover; }
-  .avatar-bow{ position:absolute; top:-10px; right:-6px; font-size:26px; transform:rotate(12deg); }
+  .avatar-bow{ position:absolute; top:-10px; right:-10px; font-size:26px; transform:rotate(12deg); }
   .avatar-hint{
     font-size:11px; color:var(--ink-soft); margin-top:6px; font-family:'Quicksand';
   }
@@ -167,16 +178,20 @@
   .about-hint{ font-size:11px; color:var(--ink-soft); margin-top:8px; text-align:right; }
 
   /* socials */
-  .socials{ display:flex; flex-wrap:wrap; gap:10px; }
-  .social-btn{
-    font-family:'Quicksand'; font-weight:600; font-size:.88rem;
-    background: var(--tape); border:none; border-radius: 999px;
-    padding: 9px 16px; cursor:pointer; color:var(--ink);
-    box-shadow: 0 3px 0 var(--paper-edge);
+  .socials{ display:flex; flex-wrap:wrap; gap:14px; align-items:flex-start; }
+  .social-icon{
+    display:flex; flex-direction:column; align-items:center; gap:6px;
+    text-decoration:none; color:var(--ink); background:none; border:none;
+    cursor:pointer; font-family:'Quicksand'; width:64px;
+  }
+  .social-icon img{
+    width:52px; height:52px; border-radius:50%; object-fit:cover;
+    box-shadow: 0 6px 14px -6px var(--shadow);
+    border: 3px solid var(--paper);
     transition: transform .15s ease;
   }
-  .social-btn:hover{ transform: translateY(-2px) rotate(-1deg); }
-  .social-btn:active{ transform: translateY(1px); }
+  .social-icon:hover img{ transform: translateY(-3px) scale(1.05); }
+  .social-icon span{ font-size:.72rem; font-weight:600; text-align:center; line-height:1.2; }
 
   /* obsession stickers */
   .stickers{ display:flex; flex-wrap:wrap; gap:10px; }
@@ -210,19 +225,6 @@
   body.night .badge.live{ background:#294a30; color:#a6e0ac; }
   .badge.soon{ background: var(--tape-2); color: var(--lavender-deep); }
 
-  /* now playing */
-  .nowplaying{
-    display:flex; align-items:center; gap:10px; margin-top:26px;
-    font-size:.85rem; color: var(--ink-soft);
-  }
-  .bars{ display:flex; gap:2px; align-items:flex-end; height:16px; }
-  .bars span{ width:3px; background: var(--lavender-deep); animation: bounce 1s ease-in-out infinite; }
-  .bars span:nth-child(1){ animation-delay: 0s; }
-  .bars span:nth-child(2){ animation-delay: .2s; }
-  .bars span:nth-child(3){ animation-delay: .4s; }
-  .bars span:nth-child(4){ animation-delay: .1s; }
-  @keyframes bounce{ 0%,100%{ height:4px; } 50%{ height:16px; } }
-
   /* footer */
   footer{
     text-align:center; margin-top: 30px; font-size:.8rem; color: var(--ink-soft);
@@ -245,8 +247,6 @@
     transition: opacity .25s ease, transform .25s ease; z-index:10;
   }
   .toast.show{ opacity:1; transform: translate(-50%, 0); }
-
-  input[type=file]{ display:none; }
 </style>
 </head>
 <body>
@@ -262,14 +262,20 @@
     <div class="tape tr"></div>
 
     <header>
+      <div class="sticker-strip">
+        <span class="sticker-chip" style="--r:-8deg">🌷</span>
+        <span class="sticker-chip" style="--r:6deg">🍰</span>
+        <span class="sticker-chip" style="--r:-4deg">🎀</span>
+        <span class="sticker-chip" style="--r:5deg">☕</span>
+        <span class="sticker-chip" style="--r:-6deg">🤍</span>
+        <span class="sticker-chip" style="--r:7deg">⭐</span>
+      </div>
       <div class="avatar-wrap">
-        <label class="avatar" id="avatarBtn">
+        <div class="avatar">
           <img id="avatarImg" src="assets/pfp.jpg" alt="Tuli's pfp">
-          <input type="file" id="avatarInput" accept="image/*">
-        </label>
+        </div>
         <span class="avatar-bow">🎀</span>
       </div>
-      <div class="avatar-hint">tap the circle to change the photo</div>
 
       <h1 class="name">TULIKA</h1>
       <div class="handle">@minberrydiary</div>
@@ -295,12 +301,30 @@
     <section class="section">
       <h2><span class="mark">♡</span> socials</h2>
       <div class="socials">
-        <a class="social-btn" href="https://youtube.com/@minberrydiary?si=9-ykiPeArmCa72M3" target="_blank" rel="noopener">📺 YouTube</a>
-        <a class="social-btn" href="https://www.tiktok.com/@_.minberry_" target="_blank" rel="noopener">🎵 TikTok</a>
-        <a class="social-btn" href="https://www.instagram.com/changbins_big.bakery" target="_blank" rel="noopener">📸 Instagram (bakery)</a>
-        <a class="social-btn" href="https://www.instagram.com/.minberry" target="_blank" rel="noopener">📸 Instagram (personal)</a>
-        <a class="social-btn" href="https://www.wattpad.com/user/skzoo_kids" target="_blank" rel="noopener">🖋️ Wattpad</a>
-        <a class="social-btn" href="https://in.pinterest.com/minberry88/" target="_blank" rel="noopener">📌 Pinterest</a>
+        <a class="social-icon" href="https://youtube.com/@minberrydiary?si=9-ykiPeArmCa72M3" target="_blank" rel="noopener">
+          <img src="assets/icon-youtube.jpg" alt="YouTube">
+          <span>YouTube</span>
+        </a>
+        <a class="social-icon" href="https://www.tiktok.com/@_.minberry_" target="_blank" rel="noopener">
+          <img src="assets/icon-tiktok.jpg" alt="TikTok">
+          <span>TikTok</span>
+        </a>
+        <a class="social-icon" href="https://www.instagram.com/changbins_big.bakery" target="_blank" rel="noopener">
+          <img src="assets/icon-instagram.jpg" alt="Instagram">
+          <span>Instagram</span>
+        </a>
+        <a class="social-icon" href="https://www.instagram.com/.minberry" target="_blank" rel="noopener">
+          <img src="assets/icon-instagram.jpg" alt="Instagram personal">
+          <span>Instagram<br>(personal)</span>
+        </a>
+        <a class="social-icon" href="https://www.wattpad.com/user/skzoo_kids" target="_blank" rel="noopener">
+          <img src="assets/icon-wattpad.jpg" alt="Wattpad">
+          <span>Wattpad</span>
+        </a>
+        <button class="social-icon" data-name="Pinterest">
+          <img src="assets/icon-pinterest.jpg" alt="Pinterest">
+          <span>Pinterest</span>
+        </button>
       </div>
     </section>
 
@@ -334,15 +358,11 @@
       </div>
     </section>
 
-    <div class="nowplaying">
-      <div class="bars"><span></span><span></span><span></span><span></span></div>
-      <span id="nowplayingText">currently replaying: Chk Chk Boom</span>
-    </div>
-
     <footer>
-      <div>made with html, css &amp; a little too much caffeine — not Carrd 🎀</div>
       <button class="toggle" id="themeToggle">🌙 night diary</button>
-      <div class="counter">you are visitor <b id="visitorCount">···</b></div>
+      <div class="counter">
+        <img src="https://komarev.com/ghpvc/?username=minberrydiary-site&label=visitors&color=b9a8de&style=flat-square" alt="visitor count">
+      </div>
     </footer>
   </div>
 </div>
@@ -370,14 +390,6 @@
   }
   typeLoop();
 
-  // ---------- now playing rotation ----------
-  const songs = ["Chk Chk Boom", "Walkin On Water", "Lose My Breath", "God's Menu", "Charmer"];
-  let si = 0;
-  setInterval(() => {
-    si = (si+1) % songs.length;
-    document.getElementById('nowplayingText').textContent = "currently replaying: " + songs[si];
-  }, 4500);
-
   // ---------- about card flip ----------
   document.getElementById('aboutFlip').addEventListener('click', function(){
     this.classList.toggle('flipped');
@@ -393,74 +405,27 @@
     toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
   }
 
-  // ---------- social buttons (placeholders) ----------
-  document.querySelectorAll('button.social-btn').forEach(btn => {
+  // ---------- pinterest placeholder ----------
+  document.querySelectorAll('button.social-icon').forEach(btn => {
     btn.addEventListener('click', () => showToast('add your ' + btn.dataset.name + ' link here 🎀'));
   });
 
-  // ---------- avatar upload, persisted ----------
-  const avatarInput = document.getElementById('avatarInput');
-  const avatarImg = document.getElementById('avatarImg');
-
-  async function saveAvatar(dataUrl){
-    try{
-      await window.storage.set('avatar-photo', dataUrl, false);
-    }catch(e){ console.error('could not save photo', e); }
-  }
-  function renderAvatar(dataUrl){
-    avatarImg.src = dataUrl;
-  }
-  avatarInput.addEventListener('change', function(){
-    const file = this.files[0];
-    if(!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      renderAvatar(reader.result);
-      saveAvatar(reader.result);
-      showToast('photo saved 🌸');
-    };
-    reader.readAsDataURL(file);
-  });
-  (async function loadAvatar(){
-    try{
-      const res = await window.storage.get('avatar-photo', false);
-      if(res && res.value) renderAvatar(res.value);
-    }catch(e){ /* no photo saved yet */ }
-  })();
-
-  // ---------- day/night toggle, persisted ----------
+  // ---------- day/night toggle, remembered per browser ----------
   const themeToggle = document.getElementById('themeToggle');
   function applyTheme(mode){
     document.body.classList.toggle('night', mode === 'night');
     themeToggle.textContent = mode === 'night' ? '🌞 day diary' : '🌙 night diary';
   }
-  themeToggle.addEventListener('click', async function(){
+  themeToggle.addEventListener('click', function(){
     const next = document.body.classList.contains('night') ? 'day' : 'night';
     applyTheme(next);
-    try{ await window.storage.set('theme-mode', next, false); }catch(e){ console.error(e); }
+    try{ localStorage.setItem('minberry-theme', next); }catch(e){ /* storage blocked, still toggles for this visit */ }
   });
-  (async function loadTheme(){
+  (function loadTheme(){
     try{
-      const res = await window.storage.get('theme-mode', false);
-      if(res && res.value) applyTheme(res.value);
+      const saved = localStorage.getItem('minberry-theme');
+      if(saved) applyTheme(saved);
     }catch(e){ /* default day theme */ }
-  })();
-
-  // ---------- shared visitor counter ----------
-  (async function bumpCounter(){
-    const el = document.getElementById('visitorCount');
-    try{
-      let count = 0;
-      try{
-        const res = await window.storage.get('visitor-count', true);
-        count = res && res.value ? parseInt(res.value, 10) || 0 : 0;
-      }catch(e){ count = 0; }
-      count += 1;
-      await window.storage.set('visitor-count', String(count), true);
-      el.textContent = '#' + String(count).padStart(4, '0');
-    }catch(e){
-      el.textContent = '#0001';
-    }
   })();
 })();
 </script>
